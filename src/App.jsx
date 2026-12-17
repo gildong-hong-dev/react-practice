@@ -38,15 +38,58 @@ function App() {
     setPost(copy);
   }
 
+  function decreaseLike(index) {
+    if (post[index].like <= 0) return;
+
+    let copy = [...post];
+    copy[index] = {
+      ...post[index],
+      like: post[index].like - 1
+    };
+    setPost(copy);
+  }
+
+  function likeReset() {
+    let copy = [...post];
+
+    copy.forEach((element, index) => {
+      copy[index] = {
+        ...element,
+        like: 0
+      }
+    });
+
+    setPost(copy);
+  }
+
   function changeTitle() {
     let copy = [...post];
 
-    copy[0] = {
-      ...post[0],
-      title: '여자 코트 추천'
-    };
+    if (post[0].title === '강남 우동 맛집') {
+      copy[0] = {
+        ...post[0],
+        title: '여자 코트 추천'
+      };
+    } else {
+      copy[0] = {
+        ...post[0],
+        title: '강남 우동 맛집'
+      };
+    }
+
+
 
     setPost(copy);
+  }
+
+  function likeSum() {
+    let sum = 0;
+
+    for (let i = 0; i < post.length; i++) {
+      sum += post[i].like
+    }
+
+    return sum;
   }
 
   return (
@@ -54,24 +97,27 @@ function App() {
       <div className='black-nav'>
         <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
       </div>
-      <button onClick={() => changeTitle()}>제목 변경</button>
+      <button onClick={() => changeTitle()}>제목 변경</button><button onClick={() => likeReset()}>좋아요 초기화</button>
       <div className='post'>
-        <h3>{post[0].like > 4 ? '🔥' : ''}{post[0].title} <span onClick={() => increaseLike(0)}>👍</span>{post[0].like}</h3>
+        <h3>{post[0].like > 4 ? '🔥' : ''}{post[0].title} </h3>
         <h4 style={{ fontSize: '18px' }}>{post[0].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}>{post[0].date}</p>
+        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(0)}>👍</span>{post[0].like} <span onClick={() => decreaseLike(0)}>👎</span></p>
       </div>
       <div className='post'>
-        <h3>{post[1].like > 4 ? '🔥' : ''}{post[1].title} <span onClick={() => increaseLike(1)}>👍</span>{post[1].like}</h3>
+        <h3>{post[1].like > 4 ? '🔥' : ''}{post[1].title}</h3>
         <h4 style={{ fontSize: '18px' }}>{post[1].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}>{post[1].date}</p>
+        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(1)}>👍</span>{post[1].like} <span onClick={() => decreaseLike(1)}>👎</span></p>
       </div>
       <div className='post'>
-        <h3>{post[2].like > 4 ? '🔥' : ''}{post[2].title} <span onClick={() => increaseLike(2)}>👍</span>{post[2].like}</h3>
+        <h3>{post[2].like > 4 ? '🔥' : ''}{post[2].title}</h3>
         <h4 style={{ fontSize: '18px' }}>{post[2].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}>{post[2].date}</p>
+        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(2)}>👍</span>{post[2].like} <span onClick={() => decreaseLike(2)}>👎</span></p>
+      </div>
+      <div>
+        <span>{likeSum()}</span>
       </div>
 
-    </div >
+    </div>
   )
 }
 
