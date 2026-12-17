@@ -7,7 +7,7 @@ function App() {
   const author = '홍길동';
 
   const [post, setPost] = useState([{
-    title: '강남 우동 맛집 🎶',
+    title: '강남 우동 맛집',
     author,
     date: '2026년 12월 15일',
     like: 0
@@ -27,23 +27,25 @@ function App() {
   );
 
   function increaseLike(index) {
-    // 1. 기존 배열 복사
-    const copy = [...post];
-
-    // 2. 해당 index의 객체 복사하면서 like 증가
-    copy[index] = { ...post[index], like: post[index].like + 1 };
-
-    // 3. setPost로 변경 요청
+    // 1. 일단 복사를 할것
+    let copy = [...post];
+    // 2. 복사된곳에 처리할 로직 적기
+    copy[index] = {
+      ...post[index],
+      like: post[index].like + 1
+    };
+    // 3. 해당 결과 리턴하기
     setPost(copy);
   }
 
   function changeTitle() {
-    const copy = [...post];
+    let copy = [...post];
 
-    // 2. 해당 index의 객체 복사하면서 like 증가
-    copy[0] = { ...post[0], title: '여자코트 추천' };
+    copy[0] = {
+      ...post[0],
+      title: '여자 코트 추천'
+    };
 
-    // 3. setPost로 변경 요청
     setPost(copy);
   }
 
@@ -52,23 +54,21 @@ function App() {
       <div className='black-nav'>
         <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
       </div>
-
+      <button onClick={() => changeTitle()}>제목 변경</button>
       <div className='post'>
-        <h3 onClick={() => changeTitle()}>{post[0].title}</h3>
-        <h4>작성자 : {post[0].like >= 5 ? '🔥 like 5회 이상' : post[0].author} <span onClick={() => increaseLike(0)}>👍</span> {post[0].like}</h4>
-        <span style={{ color: 'skyblue', fontSize: '14px' }}>{post[0].date}</span>
-      </div>
-
-
-      <div className='post'>
-        <h3>{post[1].title}</h3>
-        <h4>작성자 : {post[1].author} <span onClick={() => increaseLike(1)}>👍</span> {post[1].like}</h4>
-        <span style={{ color: 'blue', fontSize: '14px' }}>{post[1].date}</span>
+        <h3>{post[0].like > 4 ? '🔥' : ''}{post[0].title} <span onClick={() => increaseLike(0)}>👍</span>{post[0].like}</h3>
+        <h4 style={{ fontSize: '18px' }}>{post[0].author}</h4>
+        <p style={{ color: 'orange', fontSize: '14px' }}>{post[0].date}</p>
       </div>
       <div className='post'>
-        <h3>{post[2].title}</h3>
-        <h4>작성자 : {post[2].author} <span onClick={() => increaseLike(2)}>👍</span> {post[2].like}</h4>
-        <span style={{ color: 'orange', fontSize: '14px' }}>{post[2].date}</span>
+        <h3>{post[1].like > 4 ? '🔥' : ''}{post[1].title} <span onClick={() => increaseLike(1)}>👍</span>{post[1].like}</h3>
+        <h4 style={{ fontSize: '18px' }}>{post[1].author}</h4>
+        <p style={{ color: 'orange', fontSize: '14px' }}>{post[1].date}</p>
+      </div>
+      <div className='post'>
+        <h3>{post[2].like > 4 ? '🔥' : ''}{post[2].title} <span onClick={() => increaseLike(2)}>👍</span>{post[2].like}</h3>
+        <h4 style={{ fontSize: '18px' }}>{post[2].author}</h4>
+        <p style={{ color: 'orange', fontSize: '14px' }}>{post[2].date}</p>
       </div>
 
     </div >
