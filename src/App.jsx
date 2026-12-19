@@ -9,7 +9,6 @@ import './App.css'
 function App() {
 
   const author = '홍길동';
-  let cnt = 0;
 
   const [post, setPost] = useState([{
     title: '자바스크립트 복습',
@@ -137,8 +136,8 @@ function App() {
   return (
     <div className='App'>
 
-      <Header></Header>
-      <button onClick={() => changeTitle()}>제목 변경</button>
+      <Header />
+      <button onClick={changeTitle}>제목 변경</button>
       <button onClick={likeReset}>좋아요 초기화</button>
       <button onClick={titleSort}>{Ascending === false ? '역순 정렬' : '오름차순 정렬'}</button>
       <button onClick={likeSort}>좋아요 정렬</button>
@@ -163,58 +162,100 @@ function App() {
         <span>{likeSum()}</span>
       </div>
 
+
       <Modal />
       <Footer />
       <LikeButton />
       <LikeButton />
       <LikeButton />
+      <QuantityControl />
+      <QuantityControl />
+      <QuantityControl />
     </div >
   )
 }
 
+
 function Header() {
-  const blogTitle = 'My Blog';
+  let blogTitle = 'My blog';
   return (
     <div className='black-nav'>
       <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
     </div>
-  )
+  );
 }
+
 function Modal() {
   return (
     <div className='modal'>
-      <h4>게시글 상세보기</h4>
-      <p>제목 : 강남 우동 맛집</p>
-      <p>날짜 : 2026년 12월 15일</p>
-      <p>강남역 근처에 위치한 우동집....</p>
-      <button className='modalClose'>닫기</button>
+      <h4>제목</h4>
+      <p>날짜</p>
+      <p>상세내용</p>
+      <button>닫기</button>
     </div>
-  )
+  );
 }
+
 
 let Footer = () => {
   return (
     <div>
       <p>저작권자 : 홍길동</p>
-      <p>해당 게시글 저작권은 저작권자에게 있습니다.</p>
+      <p>해당 게시글의 저작권은 홍길동에게 있습니다.</p>
     </div>
-  )
+  );
 }
 
 function LikeButton() {
-  let [likeButton, setLikeButton] = useState(0)
+  let [likeCount, setLikeCount] = useState(0);
 
-
-  function increaseLike() {
-    setLikeButton(likeButton + 1);
+  function likeCnting() {
+    let copy = likeCount;
+    setLikeCount(copy + 1);
   }
 
   return (
     <div>
-      <p onClick={increaseLike}> 👍 {likeButton} </p>
+      <p onClick={likeCnting}>👍 {likeCount}</p>
     </div>
+  );
+}
 
+function QuantityControl() {
+  let [productCount, setProductCount] = useState(0);
+  let productPrice = productCount * 10000;
+
+  function increaseCount() {
+    if (productCount < 10)
+      setProductCount(productCount + 1);
+
+  }
+
+  function decreaseCount() {
+    if (productCount > 0)
+      setProductCount(productCount - 1);
+  }
+
+  function countReset() {
+    setProductCount(0);
+  }
+
+
+  return (
+    <>
+      <div>
+        <span >수량</span>
+        <button disabled={productCount <= 0} style={{ margin: '0 10px' }} onClick={decreaseCount}>[ - ]</button>
+        <span style={{ margin: '0 10px' }}>{productCount}</span>
+        <button disabled={productCount >= 10} style={{ margin: '0 10px' }} onClick={increaseCount}>[ + ]</button>
+      </div>
+      <div>
+        <span>금액</span>
+        <span style={{ margin: '0 10px' }}>{productPrice.toLocaleString('ko-KR')}원</span>
+        <button style={{ margin: '0 10px' }} onClick={countReset}>초기화</button>
+        <p>{productCount === 10 ? '최대 구매 수량입니다.' : ''}</p>
+      </div>
+    </>
   )
-
 }
 export default App

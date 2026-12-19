@@ -38,10 +38,6 @@ div {
   text-align: left;
 }
 
-.modal p {
-  
-}
+.modal p {}
 
-.modalClose {
-  align-content: end;
-}
+.modalClose {}
