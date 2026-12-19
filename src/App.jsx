@@ -31,6 +31,8 @@ function App() {
 
   const [Ascending, isAscending] = useState(true);
 
+  const [modal, setModal] = useState(false);
+
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
@@ -131,6 +133,9 @@ function App() {
   }
 
 
+  function modalControl() {
+    setModal(!modal);
+  }
 
 
   return (
@@ -144,26 +149,30 @@ function App() {
       <button onClick={dateSort}>날짜 정렬</button>
 
       <div className='post'>
-        <h3>{post[0].like > 4 ? '🔥' : ''}{post[0].title} </h3>
+        <h3 onClick={modalControl}>{post[0].like > 4 ? '🔥' : ''}{post[0].title} </h3>
         <h4 style={{ fontSize: '18px' }}>{post[0].author}</h4>
         <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(0)}>👍</span>{post[0].like} <span onClick={() => decreaseLike(0)}>👎</span></p>
       </div>
       <div className='post'>
-        <h3>{post[1].like > 4 ? '🔥' : ''}{post[1].title}</h3>
+        <h3 onClick={modalControl}>{post[1].like > 4 ? '🔥' : ''}{post[1].title}</h3>
         <h4 style={{ fontSize: '18px' }}>{post[1].author}</h4>
         <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(1)}>👍</span>{post[1].like} <span onClick={() => decreaseLike(1)}>👎</span></p>
       </div>
       <div className='post'>
-        <h3>{post[2].like > 4 ? '🔥' : ''}{post[2].title}</h3>
+        <h3 onClick={modalControl}>{post[2].like > 4 ? '🔥' : ''}{post[2].title}</h3>
         <h4 style={{ fontSize: '18px' }}>{post[2].author}</h4>
         <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(2)}>👍</span>{post[2].like} <span onClick={() => decreaseLike(2)}>👎</span></p>
       </div>
       <div>
-        <span>{likeSum()}</span>
+        <span>좋아요 합산 : {likeSum()}</span>
       </div>
+      {
+        modal === true ? <Modal /> : null
+      }
 
-
-      <Modal />
+      <Faq />
+      <Faq />
+      <Faq />
       <Footer />
       <LikeButton />
       <LikeButton />
@@ -256,6 +265,22 @@ function QuantityControl() {
         <p>{productCount === 10 ? '최대 구매 수량입니다.' : ''}</p>
       </div>
     </>
+  )
+}
+
+function Faq() {
+  let [isOpen, setIsOpen] = useState(false);
+
+  function toggleFaq() {
+    setIsOpen(!isOpen);
+  }
+
+
+  return (
+    <div>
+      <p onClick={toggleFaq}>{isOpen ? '▼ ' : '▶'}배송은 얼마나 걸리나요?</p>
+      <p>{isOpen ? '평균 2~3일 소요됩니다.' : ''}</p>
+    </div>
   )
 }
 export default App
