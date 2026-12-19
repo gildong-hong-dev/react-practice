@@ -2,32 +2,36 @@
 import { useState } from 'react';
 import './App.css'
 
+
+
+
+
 function App() {
-  const blogTitle = 'My Blog';
+
   const author = '홍길동';
   let cnt = 0;
 
   const [post, setPost] = useState([{
     title: '자바스크립트 복습',
     author,
-    date: '2026년 12월 13일',
+    date: '2026년-12월-13일',
     like: 0
   },
   {
     title: '강남 우동 맛집',
     author,
-    date: '2026년 12월 15일',
+    date: '2026년-12월-15일',
     like: 0
   },
   {
     title: '리액트 공부 시작',
     author,
-    date: '2026년 12월 14일',
+    date: '2026년-12월-14일',
     like: 0
-  }]
-  );
+  }]);
 
-  const [isAscending, setIsAscending] = useState(true);
+  const [Ascending, isAscending] = useState(true);
+
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
@@ -94,37 +98,52 @@ function App() {
   }
 
   function titleSort() {
-    let copyPost = [...post];
-    let copyAscending = isAscending;
+    let copy = [...post];
+    let copyAscending = Ascending;
+
     if (copyAscending) {
-      copyPost.sort((a, b) => a.title.localeCompare(b.title));
+      copy.sort((a, b) => a.title.localeCompare(b.title));
       copyAscending = false;
     } else {
-      copyPost.sort((a, b) => b.title.localeCompare(a.title));
+      copy.sort((a, b) => b.title.localeCompare(a.title));
       copyAscending = true;
     }
 
-
-    setPost(copyPost);
-    setIsAscending(copyAscending);
-
+    isAscending(copyAscending);
+    setPost(copy);
   }
+
+  function dateSort() {
+    let copy = [...post];
+
+    copy.sort((a, b) => b.date.trim().localeCompare(a.date.trim()));
+
+    setPost(copy);
+  }
+
+
 
   function likeSort() {
     let copy = [...post];
+
     copy.sort((a, b) => b.like - a.like);
 
     setPost(copy);
   }
 
+
+
+
   return (
     <div className='App'>
-      <div className='black-nav'>
-        <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
-      </div>
-      <button onClick={() => changeTitle()}>제목 변경</button><button onClick={likeReset}>좋아요 초기화</button>
-      <button onClick={titleSort}>{isAscending === true ? '오름차순 정렬' : '역순 정렬'}</button>
-      <button onClick={likeSort}>좋아요 순</button>
+
+      <Header></Header>
+      <button onClick={() => changeTitle()}>제목 변경</button>
+      <button onClick={likeReset}>좋아요 초기화</button>
+      <button onClick={titleSort}>{Ascending === false ? '역순 정렬' : '오름차순 정렬'}</button>
+      <button onClick={likeSort}>좋아요 정렬</button>
+      <button onClick={dateSort}>날짜 정렬</button>
+
       <div className='post'>
         <h3>{post[0].like > 4 ? '🔥' : ''}{post[0].title} </h3>
         <h4 style={{ fontSize: '18px' }}>{post[0].author}</h4>
@@ -144,8 +163,58 @@ function App() {
         <span>{likeSum()}</span>
       </div>
 
+      <Modal />
+      <Footer />
+      <LikeButton />
+      <LikeButton />
+      <LikeButton />
+    </div >
+  )
+}
+
+function Header() {
+  const blogTitle = 'My Blog';
+  return (
+    <div className='black-nav'>
+      <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
+    </div>
+  )
+}
+function Modal() {
+  return (
+    <div className='modal'>
+      <h4>게시글 상세보기</h4>
+      <p>제목 : 강남 우동 맛집</p>
+      <p>날짜 : 2026년 12월 15일</p>
+      <p>강남역 근처에 위치한 우동집....</p>
+      <button className='modalClose'>닫기</button>
     </div>
   )
 }
 
+let Footer = () => {
+  return (
+    <div>
+      <p>저작권자 : 홍길동</p>
+      <p>해당 게시글 저작권은 저작권자에게 있습니다.</p>
+    </div>
+  )
+}
+
+function LikeButton() {
+  let [likeButton, setLikeButton] = useState(0)
+
+
+  function increaseLike() {
+    setLikeButton(likeButton + 1);
+  }
+
+  return (
+    <div>
+      <p onClick={increaseLike}> 👍 {likeButton} </p>
+    </div>
+
+  )
+
+}
 export default App
