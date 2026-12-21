@@ -323,7 +323,6 @@ function PasswordInput() {
   let [isVision, setIsVision] = useState(false);
 
   function passwordVision() {
-    console.log(document.querySelector('#aaa').value);
     setIsVision(!isVision);
   }
 
