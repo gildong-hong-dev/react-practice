@@ -10,7 +10,7 @@ function App() {
 
   const author = '홍길동';
 
-  const [post, setPost] = useState([{
+  const [posts, setPosts] = useState([{
     title: '자바스크립트 복습',
     author,
     date: '2026년-12월-13일',
@@ -36,70 +36,81 @@ function App() {
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
-    let copy = [...post];
+    let copy = [...posts];
     // 2. 복사된곳에 처리할 로직 적기
     copy[index] = {
-      ...post[index],
-      like: post[index].like + 1
+      ...posts[index],
+      like: posts[index].like + 1
     };
     // 3. 해당 결과 리턴하기
-    setPost(copy);
+    setPosts(copy);
   }
 
   function decreaseLike(index) {
-    if (post[index].like <= 0) return;
+    if (posts[index].like <= 0) return;
 
-    let copy = [...post];
+    let copy = [...posts];
+
     copy[index] = {
-      ...post[index],
-      like: post[index].like - 1
+      ...posts[index],
+      like: posts[index].like - 1
     };
-    setPost(copy);
+    setPosts(copy);
   }
 
   function likeReset() {
-    let copy = [...post];
-
-    copy.forEach((element, index) => {
-      copy[index] = {
-        ...element,
+    const copy = posts.map(function (post) {
+      return {
+        ...post,
         like: 0
       }
-    });
-
-    setPost(copy);
+    })
+    setPosts(copy);
   }
 
-  function changeTitle() {
-    let copy = [...post];
+  // function likeReset() {
+  //   let copy = [...posts];
 
-    if (post[0].title === '강남 우동 맛집') {
+  //   copy.forEach((element, index) => {
+  //     copy[index] = {
+  //       ...element,
+  //       like: 0
+  //     }
+  //   });
+
+  //   setPosts(copy);
+  // }
+
+  function changeTitle() {
+    let copy = [...posts];
+
+    if (posts[0].title === '강남 우동 맛집') {
       copy[0] = {
-        ...post[0],
+        ...posts[0],
         title: '여자 코트 추천'
       };
     } else {
       copy[0] = {
-        ...post[0],
+        ...posts[0],
         title: '강남 우동 맛집'
       };
     }
 
-    setPost(copy);
+    setPosts(copy);
   }
 
   function likeSum() {
     let sum = 0;
 
-    for (let i = 0; i < post.length; i++) {
-      sum += post[i].like
+    for (let i = 0; i < posts.length; i++) {
+      sum += posts[i].like
     }
 
     return sum;
   }
 
   function titleSort() {
-    let copy = [...post];
+    let copy = [...posts];
     let copyAscending = Ascending;
 
     if (copyAscending) {
@@ -111,25 +122,25 @@ function App() {
     }
 
     isAscending(copyAscending);
-    setPost(copy);
+    setPosts(copy);
   }
 
   function dateSort() {
-    let copy = [...post];
+    let copy = [...posts];
 
     copy.sort((a, b) => b.date.trim().localeCompare(a.date.trim()));
 
-    setPost(copy);
+    setPosts(copy);
   }
 
 
 
   function likeSort() {
-    let copy = [...post];
+    let copy = [...posts];
 
     copy.sort((a, b) => b.like - a.like);
 
-    setPost(copy);
+    setPosts(copy);
   }
 
 
@@ -148,21 +159,20 @@ function App() {
       <button onClick={likeSort}>좋아요 정렬</button>
       <button onClick={dateSort}>날짜 정렬</button>
 
-      <div className='post'>
-        <h3 onClick={modalControl}>{post[0].like > 4 ? '🔥' : ''}{post[0].title} </h3>
-        <h4 style={{ fontSize: '18px' }}>{post[0].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(0)}>👍</span>{post[0].like} <span onClick={() => decreaseLike(0)}>👎</span></p>
-      </div>
-      <div className='post'>
-        <h3 onClick={modalControl}>{post[1].like > 4 ? '🔥' : ''}{post[1].title}</h3>
-        <h4 style={{ fontSize: '18px' }}>{post[1].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(1)}>👍</span>{post[1].like} <span onClick={() => decreaseLike(1)}>👎</span></p>
-      </div>
-      <div className='post'>
-        <h3 onClick={modalControl}>{post[2].like > 4 ? '🔥' : ''}{post[2].title}</h3>
-        <h4 style={{ fontSize: '18px' }}>{post[2].author}</h4>
-        <p style={{ color: 'orange', fontSize: '14px' }}><span onClick={() => increaseLike(2)}>👍</span>{post[2].like} <span onClick={() => decreaseLike(2)}>👎</span></p>
-      </div>
+
+
+      {
+        posts.map(function (post, index) {
+          return <div className='post' key={index}>
+            <h3 onClick={modalControl}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
+            <h4 style={{ fontSize: '18px' }}>{post.author}</h4>
+            <p style={{ color: 'orange', fontSize: '14px' }}>
+              <span onClick={() => increaseLike(index)}>👍</span>{post.like}
+              <span onClick={() => decreaseLike(index)}>👎</span>
+            </p>
+          </div>
+        })
+      }
       <div>
         <span>좋아요 합산 : {likeSum()}</span>
       </div>
@@ -184,6 +194,7 @@ function App() {
       <ProductDetail />
       <PasswordInput />
       <PasswordInput />
+      <ShoppingCart />
     </div >
   )
 }
@@ -335,5 +346,82 @@ function PasswordInput() {
   )
 }
 
+function ShoppingCart() {
+  const [products, setProducts] = useState([
+    { id: 1, name: '키보드', price: 30000, count: 2 },
+    { id: 2, name: '마우스', price: 20000, count: 3 },
+    { id: 3, name: '모니터', price: 150000, count: 1 }
+  ]);
+
+  let sumCount = 0;
+  let sumPrice = 0;
+
+
+
+  let productList = products.map(function (product, index) {
+    return (
+      <div key={product.id}>
+        <p>{product.name}</p>
+        <p>단가 : {product.price}</p>
+        <button disabled={products[index].count <= 1} onClick={() => decreaseCnt(index)}>-</button>
+        <span>{product.count}</span>
+        <button disabled={products[index].count >= 10} onClick={() => increaseCnt(index)}>+</button>
+        <p>상품 금액 {product.price * product.count}</p>
+      </div>
+    )
+  })
+
+  function increaseCnt(index) {
+    if (products[index].count === 10) return;
+    let copy = [...products];
+
+    copy[index] = {
+      ...products[index],
+      count: products[index].count + 1
+    };
+    setProducts(copy);
+  }
+
+  function decreaseCnt(index) {
+    if (products[index].count === 1) return;
+    let copy = [...products];
+
+    copy[index] = {
+      ...products[index],
+      count: products[index].count - 1
+    };
+    setProducts(copy);
+  }
+
+
+  function cntReset() {
+    let copy = products.map(function (product) {
+      return {
+        ...product,
+        count: 1
+      }
+    })
+    setProducts(copy);
+  }
+
+  products.forEach(function (product) {
+    sumCount += product.count;
+    sumPrice += product.price * product.count;
+  });
+
+  return (
+    <div>
+      <p>장바구니</p>
+      {
+        productList
+      }
+      <p>총 구매 수량 : {sumCount}</p>
+      <p>총 구매 금액 : {sumPrice}</p>
+      <button onClick={cntReset}>수량 초기화</button>
+    </div>
+
+  )
+  // 직접 작성
+}
 
 export default App
