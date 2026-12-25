@@ -8,6 +8,8 @@ import ProductDetail from './components/ProductDetail.jsx';
 import PasswordInput from './components/PasswordInput.jsx';
 import ShoppingCart from './components/ShoppingCart.jsx';
 import MovieTicket from './components/MovieTicket.jsx';
+import StudentList from './components/StudentList.jsx';
+import Inventory from './components/Inventory.jsx';
 import './App.css';
 
 function App() {
@@ -59,6 +61,8 @@ function App() {
       <PasswordInput />
       <ShoppingCart />
       <MovieTicket />
+      <StudentList />
+      <Inventory />
     </div>
   );
 }
