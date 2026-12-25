@@ -5,27 +5,36 @@ function BlogPosts() {
   const author = '홍길동';
 
   const [posts, setPosts] = useState([{
+    id: 1,
     title: '자바스크립트 복습',
     author,
     date: '2026년-12월-13일',
     like: 0
   },
   {
+    id: 2,
     title: '강남 우동 맛집',
     author,
     date: '2026년-12월-15일',
     like: 0
   },
   {
+    id: 3,
     title: '리액트 공부 시작',
     author,
     date: '2026년-12월-14일',
     like: 0
   }]);
 
+  const [selectedId, setSelectedId] = useState(null);
+
   const [Ascending, isAscending] = useState(true);
 
   const [modal, setModal] = useState(false);
+
+  const selectedPost = posts.find(function (post) {
+    return post.id === selectedId;
+  })
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
@@ -134,7 +143,10 @@ function BlogPosts() {
     setPosts(copy);
   }
 
-  function modalControl() {
+
+
+  function modalControl(id) {
+    setSelectedId(id);
     setModal(!modal);
   }
 
@@ -148,8 +160,8 @@ function BlogPosts() {
 
       {
         posts.map(function (post, index) {
-          return <div className='post' key={index}>
-            <h3 onClick={modalControl}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
+          return <div className='post' key={post.id}>
+            <h3 onClick={() => modalControl(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
             <h4 style={{ fontSize: '18px' }}>{post.author}</h4>
             <p style={{ color: 'orange', fontSize: '14px' }}>
               <span onClick={() => increaseLike(index)}>👍</span>{post.like}
@@ -162,7 +174,7 @@ function BlogPosts() {
         <span>좋아요 합산 : {likeSum()}</span>
       </div>
       {
-        modal === true ? <Modal posts={posts} changeTitle={changeTitle} modalControl={modalControl} /> : null
+        modal === true ? <Modal post={selectedPost} changeTitle={changeTitle} modalControl={modalControl} /> : null
       }
     </>
   );
