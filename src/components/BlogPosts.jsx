@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Modal from './Modal.jsx';
 
 function BlogPosts() {
+  const [selectedId, setSelectedId] = useState(null);
+
   const author = '홍길동';
 
   const [posts, setPosts] = useState([{
@@ -26,15 +28,14 @@ function BlogPosts() {
     like: 0
   }]);
 
-  const [selectedId, setSelectedId] = useState(null);
 
   const [Ascending, isAscending] = useState(true);
 
-  const [modal, setModal] = useState(false);
-
-  const selectedPost = posts.find(function (post) {
+  let selectPost = posts.find(function (post) {
     return post.id === selectedId;
   })
+
+
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
@@ -84,21 +85,17 @@ function BlogPosts() {
   // }
 
   function changeTitle() {
-    let copy = [...posts];
-
-    if (posts[0].title === '자바스크립트 복습') {
-      copy[0] = {
-        ...posts[0],
-        title: '여자 코트 추천'
-      };
-    } else {
-      copy[0] = {
-        ...posts[0],
-        title: '자바스크립트 복습'
-      };
-    }
-
-    setPosts(copy);
+    const updatedPosts = posts.map(function (post) {
+      if (post.id === selectedId) {
+        const updatedPost = {
+          ...post,
+          title: '여자 코트 추천'
+        };
+        return updatedPost;
+      }
+      return post;
+    });
+    setPosts(updatedPosts)
   }
 
   function likeSum() {
@@ -143,12 +140,19 @@ function BlogPosts() {
     setPosts(copy);
   }
 
-
-
-  function modalControl(id) {
+  function selectedModal(id) {
+    if (selectedId === id) {
+      setSelectedId(null);
+      return;
+    }
     setSelectedId(id);
-    setModal(!modal);
   }
+
+  function closeModal() {
+    setSelectedId(null);
+  }
+
+
 
   return (
     <>
@@ -161,7 +165,7 @@ function BlogPosts() {
       {
         posts.map(function (post, index) {
           return <div className='post' key={post.id}>
-            <h3 onClick={() => modalControl(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
+            <h3 onClick={() => selectedModal(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
             <h4 style={{ fontSize: '18px' }}>{post.author}</h4>
             <p style={{ color: 'orange', fontSize: '14px' }}>
               <span onClick={() => increaseLike(index)}>👍</span>{post.like}
@@ -174,7 +178,7 @@ function BlogPosts() {
         <span>좋아요 합산 : {likeSum()}</span>
       </div>
       {
-        modal === true ? <Modal post={selectedPost} changeTitle={changeTitle} modalControl={modalControl} /> : null
+        selectedId !== null ? < Modal selectPost={selectPost} closeModal={closeModal} changeTitle={changeTitle} /> : null
       }
     </>
   );
