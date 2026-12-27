@@ -10,6 +10,7 @@ import ShoppingCart from './components/ShoppingCart.jsx';
 import MovieTicket from './components/MovieTicket.jsx';
 import StudentList from './components/StudentList.jsx';
 import Inventory from './components/Inventory.jsx';
+import PlayerList from './components/PlayerList.jsx';
 import './App.css';
 
 function App() {
@@ -63,6 +64,7 @@ function App() {
       <MovieTicket />
       <StudentList />
       <Inventory />
+      <PlayerList />
     </div>
   );
 }
