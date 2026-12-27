@@ -12,6 +12,7 @@ import StudentList from './components/StudentList.jsx';
 import Inventory from './components/Inventory.jsx';
 import PlayerList from './components/PlayerList.jsx';
 import './App.css';
+import MovieWishlist from './components/MovieWishlist.jsx';
 
 function App() {
   const faqs = [
@@ -65,6 +66,7 @@ function App() {
       <StudentList />
       <Inventory />
       <PlayerList />
+      <MovieWishlist />
     </div>
   );
 }
