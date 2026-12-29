@@ -13,6 +13,7 @@ import Inventory from './components/Inventory.jsx';
 import PlayerList from './components/PlayerList.jsx';
 import './App.css';
 import MovieWishlist from './components/MovieWishlist.jsx';
+import CharacterManager from './components/CharacterManager.jsx';
 
 function App() {
   const faqs = [
@@ -67,6 +68,7 @@ function App() {
       <Inventory />
       <PlayerList />
       <MovieWishlist />
+      <CharacterManager />
     </div>
   );
 }
