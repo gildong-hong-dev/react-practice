@@ -6,6 +6,7 @@ function BlogPosts() {
 
   const author = '홍길동';
 
+
   const [posts, setPosts] = useState([{
     id: 1,
     title: '자바스크립트 복습',
@@ -28,6 +29,8 @@ function BlogPosts() {
     like: 0
   }]);
 
+  let [inputValue, setInputValue] = useState('');
+
 
   const [Ascending, isAscending] = useState(true);
 
@@ -35,7 +38,33 @@ function BlogPosts() {
     return post.id === selectedId;
   })
 
+  function addPost(value) {
+    if (value.trim() === '') return;
 
+    const newPost = {
+      id: crypto.randomUUID(),
+      title: value,
+      author,
+      date: '2026년-12월-14일',
+      like: 0
+    }
+
+    const copy = [...posts, newPost]
+
+    setPosts(copy);
+    setInputValue('');
+  }
+
+  function deletePost(targetId) {
+    const copy = posts.filter(function (post) {
+      return post.id !== targetId;
+    })
+
+    if (selectedId === targetId) {
+      closeModal();
+    }
+    setPosts(copy);
+  }
 
   function increaseLike(index) {
     // 1. 일단 복사를 할것
@@ -153,7 +182,9 @@ function BlogPosts() {
   }
 
 
-
+  /* 그래서 숙제가 posts useState에 input.value 집어넣기 => title  
+  posts.map 안에 삭제 버튼 만들어서 내부 posts 배열 삭제하는 기능 만들기 이건 오늘 했던 targetId 비교해서
+  맞으면 그냥 리턴하는 식으로 해야할듯?*/
   return (
     <>
       <button onClick={changeTitle}>제목 변경</button>
@@ -165,7 +196,8 @@ function BlogPosts() {
       {
         posts.map(function (post, index) {
           return <div className='post' key={post.id}>
-            <h3 onClick={() => selectedModal(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title} </h3>
+            <h3 onClick={() => selectedModal(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title}</h3>
+            <button onClick={() => deletePost(post.id)}>삭제</button>
             <h4 style={{ fontSize: '18px' }}>{post.author}</h4>
             <p style={{ color: 'orange', fontSize: '14px' }}>
               <span onClick={() => increaseLike(index)}>👍</span>{post.like}
@@ -177,6 +209,9 @@ function BlogPosts() {
       <div>
         <span>좋아요 합산 : {likeSum()}</span>
       </div>
+      <input value={inputValue} onChange={(e) => setInputValue(e.target.value)}></input>
+      <button onClick={() => addPost(inputValue)}>추가</button>
+
       {
         selectedId !== null ? < Modal selectPost={selectPost} closeModal={closeModal} changeTitle={changeTitle} /> : null
       }
