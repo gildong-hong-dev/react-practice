@@ -17,7 +17,7 @@ function ProductManager() {
     const filteredProducts = products.filter(function (product) {
         return product.name.includes(searchKeyword);
     });
-
+    
     const productList = filteredProducts.map(function (product) {
         return (
             <div key={product.id}>

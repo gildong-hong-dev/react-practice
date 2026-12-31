@@ -15,6 +15,7 @@ import './App.css';
 import MovieWishlist from './components/MovieWishlist.jsx';
 import CharacterManager from './components/CharacterManager.jsx';
 import ProductManager from './components/ProductManager.jsx';
+import BookManager from './components/BookManager.jsx'
 
 function App() {
   const faqs = [
@@ -71,6 +72,7 @@ function App() {
       <MovieWishlist />
       <CharacterManager />
       <ProductManager />
+      <BookManager />
     </div>
   );
 }
