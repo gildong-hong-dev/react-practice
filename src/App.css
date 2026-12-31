@@ -31,13 +31,9 @@ div {
 
 /* 모달창 */
 
-.modal {
+.blog-modal {
   margin-top: 20px;
   padding: 20px;
   background: #eee;
   text-align: left;
 }
-
-.modal p {}
-
-.modalClose {}

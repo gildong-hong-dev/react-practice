@@ -1,9 +1,17 @@
 function Header() {
-  let blogTitle = 'My blog';
+  const blogTitle = 'My blog';
   return (
-    <div className='black-nav'>
-      <p style={{ color: 'green', fontSize: '24px' }}>{blogTitle}</p>
-    </div>
+    <nav className="navbar navbar-dark bg-dark">
+      <div className="container-fluid">
+        <div className="navbar-brand px-3">
+          {blogTitle}
+        </div>
+        <div className="text-white">
+          홍길동 | 개발 연습
+        </div>
+      </div>
+    </nav>
+
   );
 }
 

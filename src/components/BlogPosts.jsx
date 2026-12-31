@@ -187,30 +187,40 @@ function BlogPosts() {
   맞으면 그냥 리턴하는 식으로 해야할듯?*/
   return (
     <>
-      <button onClick={changeTitle}>제목 변경</button>
-      <button onClick={likeReset}>좋아요 초기화</button>
-      <button onClick={titleSort}>{Ascending === false ? '역순 정렬' : '오름차순 정렬'}</button>
-      <button onClick={likeSort}>좋아요 정렬</button>
-      <button onClick={dateSort}>날짜 정렬</button>
+      <div className='d-flex flex-wrap gap-2 mb-3'>
+        <button disabled={selectedId === null} className='btn btn-primary' onClick={changeTitle}>제목 변경</button>
+        <button className='btn btn-warning' onClick={likeReset}>좋아요 초기화</button>
+        <button className='btn btn-outline-secondary' onClick={titleSort}>{Ascending === false ? '역순 정렬' : '오름차순 정렬'}</button>
+        <button className='btn btn-outline-secondary' onClick={likeSort}>좋아요 정렬</button>
+        <button className='btn btn-outline-secondary' onClick={dateSort}>날짜 정렬</button>
+      </div>
+
 
       {
         posts.map(function (post, index) {
-          return <div className='post' key={post.id}>
-            <h3 onClick={() => selectedModal(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title}</h3>
-            <button onClick={() => deletePost(post.id)}>삭제</button>
-            <h4 style={{ fontSize: '18px' }}>{post.author}</h4>
-            <p style={{ color: 'orange', fontSize: '14px' }}>
-              <span onClick={() => increaseLike(index)}>👍</span>{post.like}
-              <span onClick={() => decreaseLike(index)}>👎</span>
-            </p>
+          return <div className='card mb-3' key={post.id}>
+            <div className='card-body'>
+              <div className='d-flex justify-content-between align-items-center'>
+                <h3 className='card-title' onClick={() => selectedModal(post.id)}>{post.like > 4 ? '🔥' : ''}{post.title}</h3>
+                <button className='btn btn-danger btn-sm' onClick={() => deletePost(post.id)}>삭제</button>
+              </div>
+              <h4 className='card-text text-secondary'>{post.author}</h4>
+              <p>
+                <span onClick={() => increaseLike(index)}>👍</span>{post.like}
+                <span onClick={() => decreaseLike(index)}>👎</span>
+              </p>
+            </div>
           </div>
         })
       }
       <div>
         <span>좋아요 합산 : {likeSum()}</span>
       </div>
-      <input value={inputValue} onChange={(e) => setInputValue(e.target.value)}></input>
-      <button onClick={() => addPost(inputValue)}>추가</button>
+      <div className='input-group mt-3'>
+        <input className='form-control' value={inputValue} placeholder="글 제목을 입력하세요" onChange={(e) => setInputValue(e.target.value)}></input>
+        <button className='btn btn-success' onClick={() => addPost(inputValue)}>추가</button>
+      </div>
+
 
       {
         selectedId !== null ? < Modal selectPost={selectPost} closeModal={closeModal} changeTitle={changeTitle} /> : null

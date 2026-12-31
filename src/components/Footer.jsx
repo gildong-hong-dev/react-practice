@@ -1,8 +1,7 @@
 let Footer = () => {
   return (
-    <div>
-      <p>저작권자 : 홍길동</p>
-      <p>해당 게시글의 저작권은 홍길동에게 있습니다.</p>
+    <div className="border-top border-bottom text-center text-secondary mt-5 mb-3 py-3 small">
+      <p className="mb-0">© 2026 홍길동. React Practice</p>
     </div>
   );
 }
