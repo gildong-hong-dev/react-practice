@@ -17,7 +17,9 @@ import ProductManager from './components/ProductManager.jsx';
 import BookManager from './components/BookManager.jsx'
 import FaqList from './components/FaqList.jsx';
 import Sidebar from './components/Sidebar.jsx'
+import CourseManager from './components/CourseManager.jsx';
 import { useState } from 'react';
+
 
 const menus = [
   {
@@ -94,6 +96,11 @@ const menus = [
     id: 15,
     name: 'FAQ',
     component: FaqList
+  },
+  {
+    id: 16,
+    name: '온라인 강의 관리',
+    component: CourseManager
   }
 ];
 
